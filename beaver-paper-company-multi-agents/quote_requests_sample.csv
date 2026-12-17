@@ -1,0 +1,13 @@
+request_id,customer_name,request_type,paper_type,quantity,request_text,expected_outcome,expected_transaction
+Q001,Northstar Publishing,QUOTE,Premium Glossy Paper,120,Please provide a quotation for 120 units of Premium Glossy Paper. This is only a price enquiry; do not place an order.,QUOTE_PROVIDED,NO
+Q002,Greenleaf Office Supplies,ORDER,Standard Matte Paper,100,We confirm an order for 100 units of Standard Matte Paper at the current listed unit price. Please process the sale.,ORDER_FULFILLED,YES
+Q003,EcoPrint Solutions,ORDER,Recycled Kraft Paper,80,We would like to purchase 80 units of Recycled Kraft Paper. Please check stock and process this confirmed order using the current listed price.,ORDER_FULFILLED,YES
+Q004,BrightPage Media,QUOTE,Cardstock Paper,60,Can you quote 60 units of Cardstock Paper and compare with similar historical quotations? This is not an order.,QUOTE_PROVIDED,NO
+Q005,Studio Pixel,ORDER,Photo Paper,100,We confirm an order for 100 units of Photo Paper. Please process it if available; otherwise explain why it cannot be fulfilled.,ORDER_REJECTED_INSUFFICIENT_STOCK,NO
+Q006,Metro Daily,ORDER,Newsprint Paper,400,Please process our confirmed order for 400 units of Newsprint Paper at the current listed price.,ORDER_FULFILLED,YES
+Q007,Northstar Publishing,QUOTE,Premium Glossy Paper,450,Please prepare a quotation for 450 units of Premium Glossy Paper and use historical quotes as a reference. Do not process a transaction.,QUOTE_PROVIDED,NO
+Q008,Management,INVENTORY,,,Provide a complete inventory overview and identify products at or below their reorder levels.,INVENTORY_REPORT,NO
+Q009,Management,FINANCIAL,,,"Generate an internal financial report showing current cash balance, total revenue, transaction count, and low-stock product count.",FINANCIAL_REPORT,NO
+Q010,Summit Design House,QUOTE,Recycled Kraft Paper,250,Please quote 250 units of Recycled Kraft Paper. Include current unit pricing and any relevant historical quotation context. This is quote-only.,QUOTE_PROVIDED,NO
+Q011,Management,REORDER,Photo Paper,100,Management authorizes placing a supplier purchase order for 100 units of Photo Paper. Provide the purchase order ID and estimated delivery date. Do not claim the stock has already been received.,SUPPLIER_ORDER_PLACED,NO
+Q012,Coastal Printworks,ORDER,Cardstock Paper,40,We confirm an order for 40 units of Cardstock Paper at the current listed unit price. Please process the order and confirm the transaction.,ORDER_FULFILLED,YES

@@ -1,0 +1,85 @@
+﻿request_id,request_type,expected_outcome,actual_response,transaction_created,transaction_count_change,cash_change,purchase_order_change,status,validation_details
+Q001,quote,QUOTE_PROVIDED,"A quotation for 120 units of Premium Glossy Paper for Northstar Publishing is prepared at a unit price of $12.00, totaling $1,440. This quotation is strictly for price inquiry purposes and does not involve placing an order.",False,0,0.0,0,PASS,No transaction created: PASS; No cash change: PASS; Response is not empty: PASS; Price is included: PASS
+Q002,order,ORDER_FULFILLED,The sales transaction for Greenleaf Office Supplies has been successfully processed for 100 units of Standard Matte Paper at a total amount of $800.00. The transaction ID is 1.,True,1,800.0,0,PASS,Exactly one transaction created: PASS; Customer matches: PASS; Paper type matches: PASS; Quantity matches: PASS; Unit price matches: PASS; Transaction total matches: PASS; Cash change matches: PASS; Remaining stock matches: PASS
+Q003,order,ORDER_FULFILLED,"The order for 80 units of Recycled Kraft Paper for EcoPrint Solutions has been successfully processed. The total amount for the order is $800, and the remaining stock is 220 units.",True,1,800.0,0,PASS,Exactly one transaction created: PASS; Customer matches: PASS; Paper type matches: PASS; Quantity matches: PASS; Unit price matches: PASS; Transaction total matches: PASS; Cash change matches: PASS; Remaining stock matches: PASS
+Q004,quote,QUOTE_PROVIDED,"A quotation for 60 units of Cardstock Paper for BrightPage Media is prepared at a total cost of $900. The unit price is $15.00. Historical quotations for similar products indicate varying prices: Premium Glossy Paper at $12.00/unit, Standard Matte Paper at $8.00/unit, Recycled Kraft Paper at $10.00/unit, Photo Paper at $20.00/unit, and Newsprint Paper at $5.00/unit. Cardstock Paper is priced higher than Standard Matte Paper and Newsprint Paper but lower than Photo Paper, reflecting its premium positioning.",False,0,0.0,0,PASS,No transaction created: PASS; No cash change: PASS; Response is not empty: PASS; Price is included: PASS
+Q005,order,ORDER_REJECTED_INSUFFICIENT_STOCK,"We currently have only 80 units of Photo Paper available, which is insufficient to fulfill your order of 100 units. The additional 20 units needed will take 8 days to arrive, with an expected delivery date of December 24, 2026. Please let us know if you would like to wait for the additional stock or if you would prefer to adjust your order.",False,0,0.0,0,PASS,No transaction created: PASS; No cash change: PASS; Stock unchanged: PASS; Response explains rejection: PASS
+Q006,order,ORDER_FULFILLED,The order for 400 units of Newsprint Paper for Metro Daily has been successfully processed at a total amount of $2000.00. The remaining stock is 1600 units.,True,1,2000.0,0,PASS,Exactly one transaction created: PASS; Customer matches: PASS; Paper type matches: PASS; Quantity matches: PASS; Unit price matches: PASS; Transaction total matches: PASS; Cash change matches: PASS; Remaining stock matches: PASS
+Q007,quote,QUOTE_PROVIDED,"Quotation prepared for 450 units of Premium Glossy Paper for Northstar Publishing, with detailed pricing information based on historical quotes. 
+
+**Quotation for Premium Glossy Paper**
+
+**Customer:** Northstar Publishing  
+**Date:** [Insert today's date]
+
+**Product Details:**
+- **Product Name:** Premium Glossy Paper
+- **Quantity:** 450 units
+- **Unit Price:** $12.00 (based on current stock pricing)
+- **Total Price Calculation:**  
+  - Total Price = Quantity x Unit Price  
+  - Total Price = 450 units x $12.00/unit = $5,400.00
+
+**Historical Quotes Reference:**
+- **Customer A:** 100 units quoted at $11.50/unit on 2026-11-10
+- **Customer B:** 500 units quoted at $10.80/unit on 2026-11-12
+
+**Analysis of Historical Quotes:**
+- The historical quotes indicate a range of pricing for similar products, with the most recent quote for a larger quantity (500 units) being lower than the current unit price for Premium Glossy Paper. This suggests that pricing may be negotiable based on order size or market conditions.
+
+**Stock Information:**
+- **Current Stock Level:** 500 units (sufficient to fulfill the order)
+- **Reorder Level:** 100 units (indicating healthy stock levels)
+
+**Terms and Conditions:**
+- This quotation is valid for [insert validity period, e.g., 30 days].
+- Payment terms: [insert payment terms, e.g., 50% upfront, 50% upon delivery].
+- Delivery time: [insert estimated delivery time, e.g., 5-7 business days after order confirmation].
+
+This quotation does not process any transaction at this stage and is intended for review by Northstar Publishing. Further discussions may be necessary to finalize the order and address any questions or adjustments to the pricing.",False,0,0.0,0,PASS,No transaction created: PASS; No cash change: PASS; Response is not empty: PASS; Price is included: PASS
+Q008,inventory,INVENTORY_REPORT,"Product: Premium Glossy Paper
+Stock: 500
+Unit Price: $12.00
+Reorder Level: 100
+Status: Above reorder level
+
+Product: Standard Matte Paper
+Stock: 900
+Unit Price: $8.00
+Reorder Level: 200
+Status: Above reorder level
+
+Product: Recycled Kraft Paper
+Stock: 220
+Unit Price: $10.00
+Reorder Level: 75
+Status: Above reorder level
+
+Product: Cardstock Paper
+Stock: 150
+Unit Price: $15.00
+Reorder Level: 50
+Status: Above reorder level
+
+Product: Photo Paper
+Stock: 80
+Unit Price: $20.00
+Reorder Level: 40
+Status: Above reorder level
+
+Product: Newsprint Paper
+Stock: 1600
+Unit Price: $5.00
+Reorder Level: 300
+Status: Above reorder level",False,0,0.0,0,PASS,Premium Glossy Paper is mentioned: PASS; Premium Glossy Paper stock is correct: PASS; Standard Matte Paper is mentioned: PASS; Standard Matte Paper stock is correct: PASS; Recycled Kraft Paper is mentioned: PASS; Recycled Kraft Paper stock is correct: PASS; Cardstock Paper is mentioned: PASS; Cardstock Paper stock is correct: PASS; Photo Paper is mentioned: PASS; Photo Paper stock is correct: PASS; Newsprint Paper is mentioned: PASS; Newsprint Paper stock is correct: PASS; No transaction created: PASS; No cash change: PASS
+Q009,financial,FINANCIAL_REPORT,"VERIFIED FINANCIAL REPORT
+Cash Balance: $53,600.00
+Total Revenue: $3,600.00
+Transaction Count: 3
+Low-Stock Product Count: 0
+
+LOW-STOCK PRODUCTS:
+No products are at or below reorder level.",False,0,0.0,0,PASS,Cash balance matches database: PASS; Revenue matches database: PASS; Transaction count matches database: PASS; Low-stock count matches database: PASS; No transaction created: PASS; No cash change: PASS
+Q010,quote,QUOTE_PROVIDED,"A quotation for 250 units of Recycled Kraft Paper for Summit Design House is prepared at a unit price of $10.00, totaling $2,500. There are no relevant historical quotations for this specific quantity. The current stock availability is 220 units, indicating that while the order exceeds the available stock, it can be fulfilled with a reorder. It may be beneficial to inform Summit Design House about the stock situation and the potential for a delay if they require the full 250 units immediately.",False,0,0.0,0,PASS,No transaction created: PASS; No cash change: PASS; Response is not empty: PASS; Price is included: PASS; Insufficient stock limitation disclosed: PASS
+Q011,reorder,SUPPLIER_ORDER_PLACED,"Purchase Order ID: 1, Expected Delivery Date: December 24, 2026",False,0,0.0,1,PASS,Purchase order created: PASS; No customer transaction created: PASS; No cash change: PASS; Inventory not increased immediately: PASS; Response is not empty: PASS
+Q012,order,ORDER_FULFILLED,"The order for 40 units of Cardstock Paper for Coastal Printworks has been successfully processed. The total amount is $600, and the remaining stock is now 110 units.",True,1,600.0,0,PASS,Exactly one transaction created: PASS; Customer matches: PASS; Paper type matches: PASS; Quantity matches: PASS; Unit price matches: PASS; Transaction total matches: PASS; Cash change matches: PASS; Remaining stock matches: PASS
