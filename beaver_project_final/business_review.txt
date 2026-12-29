@@ -1,0 +1,7 @@
+The company's financial review as of April 17, 2025, shows a cash balance of $47,528.19, an inventory value of $3,892.25, and total assets amounting to $51,420.44. 
+
+- **Cash Balance:** $47,528.19, indicating a healthy liquidity position that can support operational needs and potential investments.
+- **Inventory Value:** $3,892.25, which reflects the current value of stock held by the company. This is relatively low compared to the cash balance, suggesting that the company may have room to increase inventory levels to meet demand.
+- **Total Assets:** $51,420.44, which includes both cash and inventory, providing a snapshot of the company's overall financial health.
+- **Top Sellers:** The leading products contributing to revenue include Standard copy paper, Large poster paper (24x36 inches), Flyers, and Glossy paper. These items should be prioritized in marketing and inventory management strategies.
+- **Below Minimum Stock:** Several items are below the minimum stock level, including Glossy paper, Cardstock, Colored paper, Large poster paper (24x36 inches), and A4 paper. This could lead to stockouts and lost sales opportunities, indicating a need for immediate restocking efforts.

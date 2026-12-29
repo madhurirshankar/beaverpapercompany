@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=TB; nodesep=0.3; ranksep=0.55; dpi=170;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor=white];
+  edge [fontname="Helvetica", fontsize=10];
+  customer [label="Customer request (text + date)", fillcolor="#eeeeee"];
+  orch [label="Orchestrator agent\nDelegates in order; no database tools", fillcolor="#ffe8b0"];
+  quote [label="Quoting agent\nMatches items and prices them", fillcolor="#cfe3ff"];
+  inv [label="Inventory agent\nStock and supplier orders", fillcolor="#cfe3ff"];
+  sales [label="Sales agent\nRecords sales, returns reply", fillcolor="#cfe3ff"];
+  adv [label="Business advisor agent\nInternal finance review", fillcolor="#cfe3ff"];
+
+  qt [shape=record, style=filled, label="{read_customer_request\nReads request and catalogue\nHelper: none|find_similar_quotes\nPast quotes for context\nHelper: search_quote_history|price_order\nPrices and discounts each line\nHelper: none (catalogue rules)}"];
+  it [shape=record, style=filled, label="{view_inventory\nLists stock\nHelper: get_all_inventory|plan_fulfilment\nShortfall, deadline, cash check\nHelpers: get_stock_level,\nget_supplier_delivery_date,\nget_cash_balance|place_supplier_orders\nBuys missing units\nHelper: create_transaction}"];
+  st [shape=record, style=filled, label="{finalise_sale\nRechecks stock, records sale,\nwrites customer reply\nHelpers: get_stock_level,\ncreate_transaction}"];
+  at [shape=record, style=filled, label="{check_cash_balance\nCurrent cash\nHelper: get_cash_balance|review_financials\nAssets, top sellers, low stock\nHelpers: generate_financial_report,\nget_stock_level}"];
+  db [shape=cylinder, label="SQLite database (munder_difflin.db)\ntransactions, inventory, quotes, quote_requests", fillcolor="#e4f4e4"];
+
+  customer -> orch [dir=both, label=" request / reply"];
+  orch -> quote [dir=both, label="1. price / priced lines"];
+  orch -> inv [dir=both, label="2. plan / supply decisions"];
+  orch -> sales [dir=both, label="3. sell / customer reply"];
+  orch -> adv [dir=both, label="question / advice", style=dashed];
+  {rank=same; quote; inv; sales; adv}
+  quote -> qt [dir=both, label=" items / prices"];
+  inv -> it [dir=both, label=" lines / stock, ETA"];
+  sales -> st [dir=both, label=" sale / result"];
+  adv -> at [dir=both, label=" date / figures"];
+  qt -> db [dir=both]; it -> db [dir=both]; st -> db [dir=both]; at -> db [dir=back];
+}
